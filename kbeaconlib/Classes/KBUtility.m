@@ -166,16 +166,16 @@
     NSString* strUserUUID, *strTempValue;
     strUserUUID = [strTempString substringWithRange: NSMakeRange(0,8)];
 
-    strTempValue = [strTempString substringWithRange: NSMakeRange(8,12)];
+    strTempValue = [strTempString substringWithRange: NSMakeRange(8,4)];
     strUserUUID = [NSString stringWithFormat:@"%@-%@", strUserUUID, strTempValue];
     
-    strTempValue = [strTempString substringWithRange: NSMakeRange(12,16)];
+    strTempValue = [strTempString substringWithRange: NSMakeRange(12,4)];
     strUserUUID = [NSString stringWithFormat:@"%@-%@", strUserUUID, strTempValue];
     
-    strTempValue = [strTempString substringWithRange: NSMakeRange(16,20)];
+    strTempValue = [strTempString substringWithRange: NSMakeRange(16,4)];
     strUserUUID = [NSString stringWithFormat:@"%@-%@", strUserUUID, strTempValue];
     
-    strTempValue = [strTempString substringWithRange: NSMakeRange(20,31)];
+    strTempValue = [strTempString substringWithRange: NSMakeRange(20,12)];
     strUserUUID = [NSString stringWithFormat:@"%@-%@", strUserUUID, strTempValue];
 
     return strUserUUID;
