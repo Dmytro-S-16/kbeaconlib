@@ -1526,11 +1526,19 @@
 }
 
 
+- (BOOL)startReadCharacteristics:(CBService *)service chatUUID:(CBUUID *)charUUID peripheral:(CBPeripheral *)peripheral {
+	CBCharacteristic *cbCharacteristic = [KBUtility findCharacteristicFromUUID:charUUID service:service];
+	if (!cbCharacteristic) {
+		return NO;
+	}
+	
+	[peripheral readValueForCharacteristic:cbCharacteristic];
+	return YES;
+}
 
-
--(BOOL) startReadCharatics: (CBUUID*)serviceUUID charUUID:(CBUUID*)charUUID
+-(BOOL) startReadCharatics: (CBUUID*)serviceUUID charUUID:(CBUUID*)charUUID peripheral:(CBPeripheral *)peripheral
 {
-    CBService *cbService = [KBUtility findServiceFromUUID:_peripheral cbuuID:serviceUUID];
+    CBService *cbService = [KBUtility findServiceFromUUID:peripheral cbuuID:serviceUUID];
     if (!cbService) {
         return NO;
     }
@@ -1541,7 +1549,7 @@
     }
     
     //read value
-    [_peripheral readValueForCharacteristic:cbCharacteristic];
+    [peripheral readValueForCharacteristic:cbCharacteristic];
     return YES;
 }
 
@@ -1587,7 +1595,8 @@
     if ([service.UUID isEqual:KB_SYSTEM_SERVICE_UUID])
     {
         //read mac address
-        [self startReadCharatics:service.UUID charUUID:KB_MAC_CHAR_UUID];
+//        [self startReadCharatics:service.UUID charUUID:KB_MAC_CHAR_UUID peripheral:peripheral];
+		[self startReadCharacteristics:service chatUUID:KB_MAC_CHAR_UUID peripheral:peripheral];
     }
 }
 
